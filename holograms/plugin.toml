@@ -1,0 +1,19 @@
+# beichen-holograms — Independent Rust/WASM Display-entity hologram plugin for BeichenMC.
+commands = ["holo", "hd", "hologram"]
+
+command-permission-op = 2
+
+[command-permissions]
+"holo" = ["holograms.*", "holograms.admin", "holograms.list", "holograms.info"]
+"hd" = ["holograms.*", "holograms.admin", "holograms.list", "holograms.info"]
+"hologram" = ["holograms.*", "holograms.admin", "holograms.list", "holograms.info"]
+
+[permissions]
+"holograms.*" = "op"
+"holograms.admin" = "op"
+"holograms.list" = "true"
+"holograms.info" = "true"
+
+[limits]
+memory_mib = 64
+call_budget_ms = 25

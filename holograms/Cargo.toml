@@ -1,0 +1,16 @@
+[package]
+name = "holograms"
+description = "Independent Rust/WASM Display-entity hologram plugin for BeichenMC with /holo (/hd, /hologram) commands."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+beichen-plugin-bindings.workspace = true
+beichen-plugin-fmt.workspace = true
+holograms-core = { path = "../core" }
+parking_lot.workspace = true

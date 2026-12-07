@@ -1,0 +1,11 @@
+[package]
+name = "holograms-core"
+description = "Pure-Rust Display-entity hologram model, dynamic placeholder expansion, and YAML persistence for beichen-holograms."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml.workspace = true

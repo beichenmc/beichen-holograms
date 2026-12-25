@@ -1,49 +1,31 @@
-# beichen-holograms
+# Beichen Holograms
 
-Independent Rust/WASM Display-entity hologram plugin for BeichenMC with `/holo` (`/hd`, `/hologram`) commands, MiniMessage formatting, dynamic placeholders, and multi-page support.
+Native Blood Display-entity hologram plugin for BeichenMC with multi-line editing, styling, scaling, and placeholders.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` WIT / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Creates and persists floating text Display-entity holograms with line editing, billboard modes, background colors, shadow/see-through flags, scale, spacing, view range, and paging.
 
-- **Native Display entities**: spawns `minecraft:text_display` and `minecraft:item_display` (`#ICON:<item>` or `item:<item>`) via `entity.spawn-display` and updates in-place with diffed `entity.set-display`.
-- **Full visual customization**: billboard modes (`center`, `fixed`, `vertical`, `horizontal`), ARGB background color or `transparent`/`default`, text shadow, see-through, scale, line spacing, and view range.
-- **Dynamic placeholders**: `{online}`, `{max_players}`, `{tps}`, `{world}` refreshed on a 1-second timer **only** when at least one hologram uses dynamic placeholders (zero timer overhead otherwise, and unchanged lines send zero packets).
-- **Multi-page holograms**: add, remove, cycle (`next`/`prev`), or jump (`set`) between pages.
-- **Zero-orphan lifecycle**: cleanly despawns all managed entities on `on-disable`, `delete`, and `reload`, and respawns per-world on `world-load`.
+Commands: `/holo` (`/hd`, `/hologram`) with `create`, `delete`, `list`, `info`, `move`, `movehere`, `tp`, `addline`, `setline`, `insertline`, `removeline`, `background`, `billboard`, `scale`, `spacing`, `shadow`, `seethrough`, `viewrange`, `page`, and `reload`.
 
-## Commands & Permissions
+Native package: `xb_holograms` (live-reloadable, `caps: []`).
 
-| Command | Permission | Description |
-|---|---|---|
-| `/holo create <name> [text...]` | `holograms.admin` | Create a hologram at your position |
-| `/holo delete <name>` | `holograms.admin` | Delete a hologram |
-| `/holo list` / `/holo info <name>` | `holograms.list` / `holograms.info` | List or inspect holograms |
-| `/holo movehere <name>` / `/holo teleport <name>` | `holograms.admin` | Move or teleport to a hologram |
-| `/holo addline\|setline\|insertline\|removeline ...` | `holograms.admin` | Edit hologram lines |
-| `/holo billboard\|scale\|background\|shadow\|seethrough\|spacing\|viewrange ...` | `holograms.admin` | Customize appearance |
-| `/holo page <name> <add\|remove\|next\|prev\|set> [idx]` | `holograms.admin` | Manage hologram pages |
-| `/holo reload` | `holograms.admin` | Reload `holograms.yml` |
+## Install
 
-## Build & Test
+Download `xb_holograms.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-holograms/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p holograms --target wasm32-wasip2
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-holograms/tree/rust-v0.5).
+
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/holograms.wasm` (deploy alongside `holograms/plugin.toml` renamed to `holograms.toml`).
-
-### Host unit tests (`holograms-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p holograms-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by DecentHolograms, FancyHolograms, or their authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
